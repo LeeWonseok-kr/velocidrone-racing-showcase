@@ -4,17 +4,30 @@
 
 A custom racing system that turns reference trajectories and live simulator state into controller inputs, supervises each attempt, and uses failure analysis to improve the next run.
 
-| Best verified race | Improvement from earlier baseline | Race validation |
-|:---:|:---:|:---:|
-| **67.873 s · 3 laps** | **51.9% lower total time** | **97 ordered gate events** |
+## 2026 Gwacheon · 38.488 s
 
-[Watch the demonstration](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/tag/demo-67.873) · [System architecture](#system-architecture) · [Engineering challenges](#engineering-challenges) · [Verification](#verification)
+**First on the All Times leaderboard at the finish** · HX115 · Three laps · Nemesis mode
 
-[![Autonomous racing with live controller inputs and race telemetry](preview.jpg)](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/tag/demo-67.873)
+[![The HX115 banks through a gate alongside the synchronized stick display](gwacheon.jpg)](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/download/demo-38.488/demo-38.488s-sticks.mp4)
 
-**[Watch or download the 67.873-second run](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/download/demo-67.873/demo-67.873s-sticks.mp4)**
+**[Watch or download the run](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/download/demo-38.488/demo-38.488s-sticks.mp4)** · [Release notes](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/tag/demo-38.488) · [System architecture](#system-architecture) · [Earlier demonstration](#2023-au-nats-5inch)
 
-Actual simulator footage, synchronized dashboard snapshots, and visible controller stick movements. Playback speed is unchanged. The final still shows the official race result; movement after the finish is outside the timed race.
+The simulator recorded **38.488 s** for Hyunjin, **1.662 s** ahead of the next entry at 40.150 s. The video runs at the original pace and ends with the leaderboard. The stick display follows the recorded controller output. One of 534 dashboard frames was reconstructed from the same run’s logs.
+
+### Where the time came from
+
+| Run | Holeshot | Remaining course | Official total |
+|---|---:|---:|---:|
+| Previous best | 0.651 s | 38.128 s | 38.779 s |
+| New best | 0.652 s | 37.836 s | **38.488 s** |
+
+Both runs started from the same slot. The new run reached the first timing point one millisecond later, then gained 292 milliseconds over the rest of the course. I kept the countdown launch, raised the pace and adjusted the line through a tight second-lap turn. The runs show the combined result. They do not isolate the effect of each change.
+
+### What the evidence covers
+
+The simulator reported a finish at lap 3, gate 29. The dashboard showed zero crashes and zero damage across 1,797 observations. The local log captured 81 of 82 expected gate messages in order. Lap 2, gate 20 was missing, so the strict event audit failed. Position samples indicate a crossing there. The official time comes from the game.
+
+Four attempts reached flight in this test series. Two stopped on command expiry, one diverged from the planned line, and the final attempt finished. The final setup has been flown once.
 
 ## The project
 
@@ -77,7 +90,13 @@ Race completion is checked against ordered gate events, the official result, cra
 
 Detected collisions trigger a failed attempt and a full restart from the start line. Returning to the previous gate is not treated as a valid recovery for a clean result.
 
-## Verified performance
+## 2023 AU NATS 5inch
+
+[![Previous three-lap demonstration](preview.jpg)](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/tag/demo-67.873)
+
+[Watch the earlier 67.873 s demonstration](https://github.com/LeeWonseok-kr/velocidrone-racing-showcase/releases/download/demo-67.873/demo-67.873s-sticks.mp4)
+
+This earlier benchmark used a different course and aircraft. Its times are comparable within this table only.
 
 | Metric | Result |
 |---|---|
@@ -92,9 +111,9 @@ Detected collisions trigger a failed attempt and a full restart from the start l
 
 The reduction describes project progress on the same course across controller and aircraft-setting changes. It is not a controlled comparison of a single algorithm change, a measured increase in top speed, or a claim of first place.
 
-## Verification
+### AU NATS verification
 
-The selected run was reviewed using multiple evidence sources:
+The AU NATS run was reviewed using multiple evidence sources.
 
 - **97 ordered gate events** and the official three-lap result.
 - **4,048 native telemetry records**, with no candidates detected by the two applied abrupt-deceleration checks.
@@ -102,7 +121,7 @@ The selected run was reviewed using multiple evidence sources:
 - **26 selected source frames** reviewed alongside the official result.
 - Integrity and decoding checks covering **4,175 recorded images**, **21,992 events**, and **21,944 stick samples**.
 
-These checks support acceptance of this run. They do not guarantee detection of every contact or establish a repeated success rate. The latest private transfer package also passed **225 host tests**; simulator integration and flight results are evaluated separately.
+These checks support acceptance of this run. They do not guarantee detection of every contact or establish a repeated success rate.
 
 ## Next steps
 
@@ -111,7 +130,7 @@ These checks support acceptance of this run. They do not guarantee detection of 
 - Separate course-specific assumptions so reference replays can support faster adaptation to new maps.
 - Evaluate learning-based approaches against the existing feedback-control baseline.
 
-The leaderboard's fastest time remains the target. Vision-only control, generalization to unseen courses, and physical-aircraft deployment have not been demonstrated.
+Vision-only control, generalization to unseen courses, and physical-aircraft deployment have not been demonstrated.
 
 ## About this showcase
 
